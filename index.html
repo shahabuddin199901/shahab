@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Doe - Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background-color: #f5f5f5; color: #333; scroll-behavior: smooth; transition: background 0.3s, color 0.3s; }
+        body.dark { background-color: #121212; color: #eee; }
+        a { transition: color 0.3s; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { opacity: 0; animation: fadeInUp 1s ease forwards; }
+
+        /* Dark Mode Toggle */
+        .dark-toggle {
+            position: fixed; top: 15px; right: 15px;
+            background: #4CAF50; color: white;
+            padding: 8px 12px; border: none;
+            border-radius: 5px; cursor: pointer;
+            z-index: 1000; transition: background 0.3s;
+        }
+        .dark-toggle:hover { background: #2E8B57; }
+
+        /* Header / Hero */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('https://via.placeholder.com/1600x900') no-repeat center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center;
+        }
+        header h1 { font-size: 3.5rem; }
+        header p { font-size: 1.2rem; margin: 10px 0; }
+        header a {
+            background-color: #4CAF50; color: white;
+            padding: 12px 30px; text-decoration: none; border-radius: 5px;
+            margin-top: 20px; display: inline-block;
+            transition: background 0.3s, transform 0.3s;
+        }
+        header a:hover { background-color: #2E8B57; transform: scale(1.05); }
+
+        /* Navigation */
+        nav { position: sticky; top: 0; background: #222; padding: 10px 0; text-align: center; z-index: 10; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #4CAF50; }
+
+        /* Section Basics */
+        section { padding: 60px 20px; max-width: 1100px; margin: auto; }
+        h2 { text-align: center; margin-bottom: 40px; font-size: 2.5rem; }
+        h2::after { content: ''; width: 80px; height: 4px; background: #4CAF50; display: block; margin: 10px auto; border-radius: 2px; }
+
+        /* About */
+        .about { display: flex; flex-wrap: wrap; align-items: center; gap: 30px; }
+        .about img { width: 250px; border-radius: 50%; transition: transform 0.3s; }
+        .about img:hover { transform: scale(1.05); }
+        .skills { margin-top: 20px; }
+        .skill {
+            background: #4CAF50; color: white;
+            padding: 5px 10px; border-radius: 5px;
+            margin: 5px; display: inline-block;
+            transition: transform 0.3s;
+        }
+        .skill:hover { transform: scale(1.1); }
+
+        /* Resume */
+        .resume { display: flex; gap: 40px; flex-wrap: wrap; }
+        .resume-column { flex: 1; }
+        .resume-item { background: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        body.dark .resume-item { background: #1e1e1e; }
+
+        /* Achievements */
+        .achievements { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .achievement { background: white; padding: 20px; border-radius: 8px; width: 250px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        body.dark .achievement { background: #1e1e1e; }
+
+        /* Testimonials */
+        .testimonials { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .testimonial { background: white; padding: 20px; border-radius: 8px; width: 300px; text-align: center; font-style: italic; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        body.dark .testimonial { background: #1e1e1e; }
+
+        /* Blog */
+        .blog { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .blog-post { background: white; padding: 15px; border-radius: 8px; width: 300px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .blog-post img { width: 100%; border-radius: 8px; }
+        body.dark .blog-post { background: #1e1e1e; }
+
+        /* Stats */
+        .stats { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .stat { background: white; padding: 20px; border-radius: 8px; width: 200px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); font-size: 1.2rem; font-weight: bold; }
+        body.dark .stat { background: #1e1e1e; }
+
+        /* Contact */
+        .contact-form { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        body.dark .contact-form { background: #1e1e1e; }
+        .contact-form input, .contact-form textarea {
+            width: 100%; padding: 12px; margin: 10px 0;
+            border: 1px solid #ddd; border-radius: 5px;
+        }
+        .contact-form button {
+            background: #4CAF50; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer;
+        }
+
+        footer { background: #222; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+
+        @media (max-width: 768px) {
+            .about { flex-direction: column; text-align: center; }
+            .resume { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+    <header>
+        <h1 class="fade-in">John Doe</h1>
+        <p class="fade-in">Web Developer | Designer | Creator</p>
+        <a href="#projects" class="fade-in">View My Work</a>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#resume">Resume</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#blog">Blog</a>
+        <a href="#stats">Stats</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about">
+            <img src="https://d2fryjlmubyuuh.cloudfront.net/wp-content/uploads/2024/03/18055250/Image-To-Text-Converter-Tools-jpg.webp" alt="Profile Picture">
+            <div>
+                <p>Hello! I'm John, a passionate web developer with a knack for creating beautiful, responsive websites.</p>
+                <div class="skills">
+                    <span class="skill">HTML</span>
+                    <span class="skill">CSS</span>
+                    <span class="skill">JavaScript</span>
+                    <span class="skill">React</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume">
+        <h2>Resume</h2>
+        <div class="resume">
+            <div class="resume-column">
+                <h3>Education</h3>
+                <div class="resume-item"><strong>BSc in Computer Science</strong> - XYZ University (2016-2020)</div>
+                <div class="resume-item"><strong>Web Development Bootcamp</strong> - ABC Academy (2021)</div>
+            </div>
+            <div class="resume-column">
+                <h3>Experience</h3>
+                <div class="resume-item"><strong>Frontend Developer</strong> - TechCorp (2021-2023)</div>
+                <div class="resume-item"><strong>Freelancer</strong> - Web Projects (2020-Present)</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <h2>Achievements</h2>
+        <div class="achievements">
+            <div class="achievement">🏆 Best Web Design Award 2022</div>
+            <div class="achievement">💡 Developed 50+ Client Websites</div>
+            <div class="achievement">🌐 Reached 1M Website Visits</div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2>Testimonials</h2>
+        <div class="testimonials">
+            <div class="testimonial">"John is an amazing developer!" - Client A</div>
+            <div class="testimonial">"Always delivers on time!" - Client B</div>
+        </div>
+    </section>
+
+    <section id="blog">
+        <h2>Latest Blog Posts</h2>
+        <div class="blog">
+            <div class="blog-post">
+                <img src="https://via.placeholder.com/300x200" alt="Blog 1">
+                <h3>How to Build a Portfolio</h3>
+                <p>Tips on creating a great online portfolio.</p>
+            </div>
+            <div class="blog-post">
+                <img src="https://d2fryjlmubyuuh.cloudfront.net/wp-content/uploads/2024/03/18055250/Image-To-Text-Converter-Tools-jpg.webp" alt="Blog 2">
+                <h3>Top 10 Web Design Trends</h3>
+                <p>What's hot in 2025 for web design.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats">
+        <h2>Fun Facts</h2>
+        <div class="stats">
+            <div class="stat">100+ Projects Completed</div>
+            <div class="stat">50+ Happy Clients</div>
+            <div class="stat">5+ Years Experience</div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>My Projects</h2>
+        <div class="projects">
+            <div class="project">
+                <img src="https://via.placeholder.com/300x200" alt="Project 1">
+                <h3>Portfolio Website</h3>
+                <p>Custom designed and responsive.</p>
+            </div>
+            <div class="project">
+                <img src="https://via.placeholder.com/300x200" alt="Project 2">
+                <h3>E-commerce Store</h3>
+                <p>Built with React and Node.js.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <div class="contact-form">
+            <form action="#" method="post">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 John Doe. All rights reserved.
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle("dark");
+        }
+    </script>
+
+</body>
+</html>
